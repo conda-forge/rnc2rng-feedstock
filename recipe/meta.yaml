@@ -1,5 +1,6 @@
 {% set name = "rnc2rng" %}
 {% set version = "2.9.0" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
@@ -13,31 +14,32 @@ build:
   entry_points:
     - rnc2rng = rnc2rng.__main__:main
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
 requirements:
   host:
     - pip
-    - python >=3.6
+    - python {{ python_min }}
+    - setuptools
   run:
-    - python >=3.6
+    - python >={{ python_min }}
     - rply
 
 test:
   source_files:
-    - test.py
     - tests
   imports:
     - rnc2rng
   commands:
     - pip check
-    - python test.py
+    - python -m unittest discover -v
   requires:
     - pip
+    - python {{ python_min }}
 
 about:
-  home: https://github.com/djc/rnc2rng
+  home: https://github.com/jombr/rnc2rng
   summary: RELAX NG Compact to regular syntax conversion library
   license: MIT
   license_file: LICENSE
