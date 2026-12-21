@@ -3,7 +3,7 @@ About rnc2rng-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/rnc2rng-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/djc/rnc2rng
+Home: https://github.com/jombr/rnc2rng
 
 Package license: MIT
 
